@@ -101,6 +101,28 @@ nav a:hover{color:#fff}
 .loc-tips-wrap{max-width:620px;margin:2rem auto 0}
 @media(max-width:820px){.prog-wrap{grid-template-columns:1fr;gap:1.5rem}.prog-pic{position:static;width:min(260px,70%);margin:0 auto}}
 
+/* ── ÁLBUM EN VIVO (QR) ── */
+.album-sec{background:var(--deep);color:var(--cream);padding:5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
+.album-sec::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(200,216,190,.16),transparent 60%);pointer-events:none}
+.album-sec .sec-label{color:var(--mist)}
+.album-sec .sec-title{color:#fff}
+.album-sec .sec-title em{color:var(--mist)}
+.album-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.4rem 1rem;border-radius:50px;margin-bottom:1.2rem}
+.album-wrap{max-width:900px;margin:2.2rem auto 0;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:2.5rem;align-items:center;text-align:left;position:relative}
+.album-qr{background:#fff;border-radius:22px;padding:1.1rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.album-qr img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.album-qr p{text-align:center;color:var(--olive);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;margin-top:.6rem;font-weight:700}
+.album-txt>p{font-size:1.05rem;line-height:1.7;color:var(--mist);margin-bottom:1.4rem}
+.album-steps{list-style:none;display:grid;gap:.9rem;margin-bottom:1.8rem;counter-reset:st}
+.album-steps li{display:flex;gap:.9rem;align-items:flex-start;line-height:1.5;color:#fff}
+.album-steps li::before{counter-increment:st;content:counter(st);flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:var(--dark);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.album-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.album-sec .loc-btn.main{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+.album-sec .loc-btn.main:hover{background:#fff;border-color:#fff;transform:translateY(-2px)}
+.album-sec .loc-btn.alt{color:#fff;border-color:var(--mist)}
+.album-sec .loc-btn.alt:hover{background:rgba(255,255,255,.1)}
+@media(max-width:720px){.album-wrap{grid-template-columns:1fr;text-align:center;gap:1.8rem}.album-qr{max-width:260px;margin:0 auto}.album-steps li{text-align:left}.album-actions{justify-content:center}}
+
 /* ── VENUES ── */
 .venues-sec{background:var(--dark);color:var(--cream);padding:5rem 2rem}
 .venues-sec .sec-label{text-align:center;color:var(--mist)}
@@ -386,6 +408,7 @@ footer{background:var(--dark);color:var(--cream);padding:4rem 2rem;text-align:ce
 <!-- NAV -->
 <nav>
   <a href="#inicio" data-es="Inicio" data-fr="Accueil">Inicio</a>
+  <a href="#album" data-es="Álbum en vivo" data-fr="Album en direct">Álbum en vivo</a>
   <a href="#ceremonia" data-es="Lugares" data-fr="Lieux">Lugares</a>
   <a href="#ubicacion" data-es="Cómo llegar" data-fr="Accès">Cómo llegar</a>
   <a href="#programa" data-es="Programa" data-fr="Programme">Programa</a>
@@ -501,6 +524,37 @@ footer{background:var(--dark);color:var(--cream);padding:4rem 2rem;text-align:ce
 </section>
 
 
+<!-- ÁLBUM EN VIVO: QR PARA SUBIR FOTOS Y VIDEOS -->
+<section class="album-sec" id="album">
+  <span class="album-badge" data-es="Muy importante" data-fr="Très important">Muy importante</span>
+  <p class="sec-label" data-es="Comparte el momento" data-fr="Partagez le moment">Comparte el momento</p>
+  <h2 class="sec-title"><span data-es="Nuestro álbum" data-fr="Notre album">Nuestro álbum</span> <em data-es="en vivo" data-fr="en direct">en vivo</em></h2>
+  <div class="album-wrap">
+    <div class="album-qr reveal">
+      <img src="qr-album.png" alt="Código QR del álbum de Gaby &amp; Alex" width="912" height="912">
+      <p data-es="Escanéame" data-fr="Scannez-moi">Escanéame</p>
+    </div>
+    <div class="album-txt reveal">
+      <p data-es="Escanea el código con la cámara de tu celular para unirte a nuestro álbum. Ahí podrás subir tus fotos y videos en vivo durante la boda, y también encontrarás la planificación del día." data-fr="Scannez le code avec l'appareil photo de votre téléphone pour rejoindre notre album. Vous pourrez y partager vos photos et vidéos en direct pendant le mariage, et vous y trouverez aussi le déroulé de la journée.">Escanea el código con la cámara de tu celular para unirte a nuestro álbum. Ahí podrás subir tus fotos y videos en vivo durante la boda, y también encontrarás la planificación del día.</p>
+      <ol class="album-steps">
+        <li data-es="Escanea el código QR o toca el botón «Unirme al álbum»." data-fr="Scannez le QR code ou touchez le bouton « Rejoindre l'album ».">Escanea el código QR o toca el botón «Unirme al álbum».</li>
+        <li data-es="Únete al álbum de Gaby &amp; Alex y revisa la planificación de la boda." data-fr="Rejoignez l'album de Gaby &amp; Alex et consultez le déroulé du mariage.">Únete al álbum de Gaby &amp; Alex y revisa la planificación de la boda.</li>
+        <li data-es="El día de la boda, sube tus fotos y videos para que todos los veamos." data-fr="Le jour du mariage, partagez vos photos et vidéos pour que tout le monde puisse les voir.">El día de la boda, sube tus fotos y videos para que todos los veamos.</li>
+      </ol>
+      <div class="album-actions">
+        <a class="loc-btn main" href="https://web.dotstheapp.com/a?group=2594294&amp;dlBy=epononanvi&amp;code=MewFBlNsoxZz&amp;utm_source=guest&amp;utm_medium=share&amp;utm_campaign=guest_event_album" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="12" cy="12.5" r="3.5"/><path d="M8 5l1.5-2h5L16 5"/></svg>
+          <span data-es="Unirme al álbum" data-fr="Rejoindre l'album">Unirme al álbum</span>
+        </a>
+        <button type="button" class="loc-btn alt" onclick="copyMapLink(this,'https://web.dotstheapp.com/a?group=2594294&dlBy=epononanvi&code=MewFBlNsoxZz&utm_source=guest&utm_medium=share&utm_campaign=guest_event_album')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
+          <span class="loc-copy-txt" data-es="Copiar enlace" data-fr="Copier le lien">Copiar enlace</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- GRATITUD: DIOS, PADRES Y PADRINOS -->
 <section class="thanks-sec" id="padres">
   <p class="thanks-kicker reveal" data-es="Con la bendición de Dios y de nuestros padres" data-fr="Avec la bénédiction de Dieu et de nos parents">Con la bendición de Dios y de nuestros padres</p>
@@ -580,7 +634,7 @@ footer{background:var(--dark);color:var(--cream);padding:4rem 2rem;text-align:ce
       <div class="loc-actions">
         <a class="loc-btn main" href="https://startling-moxie-0022cc.netlify.app/" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
-          <span data-es="Abrir en Google Maps" data-fr="Ouvrir dans Google Maps">Abrir Maps</span>
+          <span data-es="Ver mapa" data-fr="Voir la carte">Ver mapa</span>
         </a>
         <button type="button" class="loc-btn alt" onclick="copyMapLink(this,'https://startling-moxie-0022cc.netlify.app/')">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>
@@ -591,7 +645,7 @@ footer{background:var(--dark);color:var(--cream);padding:4rem 2rem;text-align:ce
   </div>
   <div class="loc-card loc-tips-wrap reveal" style="padding:1.6rem 1.8rem">
     <ul class="loc-tips" style="border-top:0;padding-top:0">
-      <li data-es="Abre el enlace desde tu celular y Google Maps te mostrará la ruta desde donde estés." data-fr="Ouvrez le lien depuis votre téléphone : Google Maps vous montrera l'itinéraire depuis l'endroit où vous êtes.">Abre el enlace desde tu celular y Google Maps te mostrará la ruta desde donde estés.</li>
+      <li data-es="Abre los enlaces desde tu celular para ver el mapa y la ruta a cada lugar." data-fr="Ouvrez les liens depuis votre téléphone pour voir la carte et l'itinéraire vers chaque lieu.">Abre los enlaces desde tu celular para ver el mapa y la ruta a cada lugar.</li>
       <li data-es="Sal con tiempo para llegar puntual a cada lugar." data-fr="Partez à l'avance pour arriver à l'heure à chaque lieu.">Sal con tiempo para llegar puntual a cada lugar.</li>
       <li data-es="Si vas en taxi, envíale el enlace al conductor." data-fr="Si vous prenez un taxi, envoyez le lien au chauffeur.">Si vas en taxi, envíale el enlace al conductor.</li>
     </ul>
@@ -842,7 +896,7 @@ function applyLang(lang){
   try { localStorage.setItem('gaby_alex_lang', lang); } catch(e) {}
 }
 
-// Copiar el enlace de Google Maps
+// Copiar un enlace (mapas y álbum)
 function copyMapLink(btn, url){
   const t = btn.querySelector('.loc-copy-txt');
   const done = () => { t.textContent = currentLang === 'fr' ? 'Lien copié ✓' : 'Enlace copiado ✓';
